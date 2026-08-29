@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-ayurveda-ivory text-ayurveda-brown font-sans antialiased overflow-x-hidden;
+    background-image: radial-gradient(#D9A441 0.75px, transparent 0.75px), radial-gradient(#D9A441 0.75px, #FAF3E7 0.75px);
+    background-size: 30px 30px;
+    background-position: 0 0, 15px 15px;
+    background-opacity: 0.15;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-ayurveda-brown tracking-tight;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF3E7;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9A441;
+  border-radius: 5px;
+  border: 2px solid #FAF3E7;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C1682A;
+}
+
+/* Subtle botanical pattern backgrounds */
+.botanical-bg {
+  background-color: #FAF3E7;
+  background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a5d3a' fill-opacity='0.04'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 25.523 0 20s4.477-10 10-10zm10 8c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8zm40 40c4.418 0 8-3.582 8-8s-3.582-8-8-8-8 3.582-8 8 3.582 8 8 8z' /%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.mandala-bg {
+  background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 C60 35, 65 40, 100 50 C65 60, 60 65, 50 100 C40 65, 35 60, 0 50 C35 40, 40 35, 50 0 Z' fill='none' stroke='%23C1682A' stroke-opacity='0.04' stroke-width='1'/%3E%3Ccircle cx='50' cy='50' r='20' fill='none' stroke='%23D9A441' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+.glass-card {
+  background: rgba(255, 251, 245, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(232, 218, 198, 0.6);
+}
+
+.glass-card-dark {
+  background: rgba(59, 42, 30, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 164, 65, 0.2);
+}
+
+@keyframes pulse-gentle {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 3s infinite ease-in-out;
+}
+
+
+/* Global mobile resolution & overflow protection */
+html, body, #root {
+  overflow-x: hidden !important;
+  max-width: 100vw !important;
+  width: 100%;
+}
+
+/* Ensure headings and text break cleanly instead of pushing viewport */
+h1, h2, h3, h4, h5, h6, p, span, a, div {
+  word-wrap: break-word;
+}
